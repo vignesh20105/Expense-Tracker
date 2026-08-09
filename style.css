@@ -1,0 +1,362 @@
+/* ---------------------------------------------------
+   Tokens
+--------------------------------------------------- */
+:root{
+  --bg:         #F5F6F8;
+  --panel:      #FFFFFF;
+  --border:     #E7E8EC;
+  --ink:        #1A1B1F;
+  --ink-soft:   #7A7C85;
+  --accent:     #4F46E5;
+  --accent-soft:#EEEDFC;
+  --green:      #16A34A;
+  --green-soft: #EAF7EE;
+  --red:        #DC2626;
+  --red-soft:   #FCEAEA;
+
+  --font: "Inter", sans-serif;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font);
+  display:flex;
+  justify-content:center;
+  padding:48px 20px 80px;
+  -webkit-font-smoothing:antialiased;
+}
+
+.book{
+  width:420px;
+  max-width:100%;
+}
+
+/* ---------------------------------------------------
+   Header
+--------------------------------------------------- */
+.book-header{
+  text-align:center;
+  margin-bottom:24px;
+}
+
+.book-header h1{
+  font-size:26px;
+  font-weight:700;
+}
+
+.tagline{
+  margin-top:6px;
+  color:var(--ink-soft);
+  font-size:14px;
+}
+
+/* ---------------------------------------------------
+   Balance
+--------------------------------------------------- */
+.balance-plate{
+  background:var(--accent);
+  border-radius:14px;
+  padding:24px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:14px;
+}
+
+.balance-label{
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.75);
+}
+
+.balance-figure{
+  font-size:34px;
+  font-weight:700;
+  color:#fff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------
+   Totals
+--------------------------------------------------- */
+.totals{
+  display:flex;
+  gap:10px;
+  margin-bottom:24px;
+}
+
+.total-card{
+  flex:1;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.total-label{
+  font-size:12px;
+  color:var(--ink-soft);
+}
+
+.total-figure{
+  font-size:18px;
+  font-weight:700;
+  font-variant-numeric: tabular-nums;
+}
+
+.total-in .total-figure{ color:var(--green); }
+.total-out .total-figure{ color:var(--red); }
+
+/* ---------------------------------------------------
+   Entry panel / form
+--------------------------------------------------- */
+.entry-panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:24px;
+}
+
+.entry-panel h2,
+.history-heading h2{
+  font-size:15px;
+  font-weight:600;
+  margin-bottom:14px;
+}
+
+.field{
+  margin-bottom:12px;
+}
+
+.field label,
+.field-label{
+  display:block;
+  font-size:12px;
+  font-weight:500;
+  color:var(--ink-soft);
+  margin-bottom:6px;
+}
+
+input[type="text"],
+input[type="number"]{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 12px;
+  font-family:var(--font);
+  font-size:14px;
+  background:var(--bg);
+  color:var(--ink);
+}
+
+input:focus{
+  outline:2px solid var(--accent);
+  outline-offset:1px;
+}
+
+.amount-wrap{
+  position:relative;
+}
+
+.rupee{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--ink-soft);
+  font-size:14px;
+}
+
+.amount-wrap input{
+  padding-left:26px;
+}
+
+.direction-toggle{
+  display:flex;
+  gap:6px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:3px;
+}
+
+.dir-btn{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:8px;
+  border:none;
+  border-radius:6px;
+  background:transparent;
+  color:var(--ink-soft);
+  font-family:var(--font);
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  transition:background .15s ease, color .15s ease;
+}
+
+.dir-icon{
+  font-size:12px;
+}
+
+.dir-btn[data-direction="income"].active{
+  background:var(--green-soft);
+  color:var(--green);
+}
+
+.dir-btn[data-direction="expense"].active{
+  background:var(--red-soft);
+  color:var(--red);
+}
+
+.submit-btn{
+  width:100%;
+  margin-top:4px;
+  padding:11px;
+  border:none;
+  border-radius:8px;
+  background:var(--accent);
+  color:#fff;
+  font-family:var(--font);
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+  transition:opacity .15s ease;
+}
+
+.submit-btn:hover{
+  opacity:.9;
+}
+
+/* ---------------------------------------------------
+   History
+--------------------------------------------------- */
+.history-heading{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  margin-bottom:2px;
+}
+
+.entry-count{
+  font-size:12px;
+  color:var(--ink-soft);
+}
+
+.ledger-lines{
+  list-style:none;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+}
+
+.ledger-line{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 16px;
+  border-bottom:1px solid var(--border);
+}
+
+.ledger-line:last-child{
+  border-bottom:none;
+}
+
+.line-desc{
+  flex:1;
+  font-size:14px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.line-date{
+  display:block;
+  font-size:11px;
+  color:var(--ink-soft);
+  margin-top:2px;
+}
+
+.line-amount{
+  font-weight:600;
+  font-size:14px;
+  white-space:nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-line[data-direction="income"] .line-amount{ color:var(--green); }
+.ledger-line[data-direction="expense"] .line-amount{ color:var(--red); }
+
+.line-remove{
+  background:none;
+  border:none;
+  color:var(--ink-soft);
+  font-size:16px;
+  line-height:1;
+  cursor:pointer;
+  padding:2px 4px;
+  border-radius:4px;
+  transition:background .15s ease, color .15s ease;
+}
+
+.line-remove:hover{
+  background:var(--red-soft);
+  color:var(--red);
+}
+
+.empty-state{
+  display:none;
+  text-align:center;
+  color:var(--ink-soft);
+  font-size:13px;
+  padding:26px 10px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+
+.empty-state.visible{
+  display:block;
+}
+
+.footnote{
+  text-align:center;
+  margin-top:24px;
+  font-size:11px;
+  color:var(--ink-soft);
+}
+
+/* ---------------------------------------------------
+   Responsive
+--------------------------------------------------- */
+@media (max-width:480px){
+  .balance-figure{ font-size:28px; }
+  .totals{ flex-direction:column; }
+}
+
+/* ---------------------------------------------------
+   Reduced motion
+--------------------------------------------------- */
+@media (prefers-reduced-motion: reduce){
+  *{
+    transition:none !important;
+  }
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — Personal Cash Book</title>
+<link rel="icon" type="image/x-icon" href="images.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="book">
+
+  <header class="book-header">
+    <h1>Ledger</h1>
+    <p class="tagline">Track what comes in and what goes out.</p>
+  </header>
+
+  <section class="balance-plate" aria-live="polite">
+    <span class="balance-label">Balance</span>
+    <span class="balance-figure" id="balanceFigure">₹0</span>
+  </section>
+
+  <section class="totals">
+    <div class="total-card total-in">
+      <span class="total-label">Received</span>
+      <span class="total-figure" id="totalIncome">₹0</span>
+    </div>
+    <div class="total-card total-out">
+      <span class="total-label">Spent</span>
+      <span class="total-figure" id="totalExpense">₹0</span>
+    </div>
+  </section>
+
+  <section class="entry-panel">
+    <h2>New entry</h2>
+    <form id="entryForm" novalidate>
+
+      <div class="field">
+        <label for="entryDescription">What was it for</label>
+        <input type="text" id="entryDescription" placeholder="e.g. Groceries, Salary, Rent" required>
+      </div>
+
+      <div class="field field-amount">
+        <label for="entryAmount">Amount</label>
+        <div class="amount-wrap">
+          <span class="rupee">₹</span>
+          <input type="number" id="entryAmount" placeholder="0.00" min="0.01" step="0.01" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Direction</span>
+        <div class="direction-toggle" role="radiogroup" aria-label="Entry direction">
+          <button type="button" class="dir-btn active" data-direction="income" role="radio" aria-checked="true">
+            <span class="dir-icon">↓</span> In
+          </button>
+          <button type="button" class="dir-btn" data-direction="expense" role="radio" aria-checked="false">
+            <span class="dir-icon">↑</span> Out
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Record entry</button>
+    </form>
+  </section>
+
+  <section class="history-panel">
+    <div class="history-heading">
+      <h2>Entries</h2>
+      <span class="entry-count" id="entryCount">0 entries</span>
+    </div>
+    <ul class="ledger-lines" id="ledgerLines"></ul>
+    <p class="empty-state" id="emptyState">Nothing recorded yet — your first entry will show up here.</p>
+  </section>
+
+  <p class="footnote">Entries are saved in your browser, so they'll still be here next time you visit.</p>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
