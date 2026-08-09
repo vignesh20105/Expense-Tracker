@@ -2,7 +2,7 @@
 
 A small, clean cash-book web app for tracking money in and money out. Built with plain HTML, CSS, and JavaScript — no frameworks, no build step.
 
-**[Live Demo](#)** · *(replace this link once GitHub Pages is live)*
+**[Live Demo](https://vignesh20105.github.io/Expense-Tracker/)** 
 
 ## Features
 
